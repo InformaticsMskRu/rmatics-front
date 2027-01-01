@@ -8,7 +8,6 @@ import {ControlsModule} from '../../ui/controls/controls.module';
 import {UiModule} from '../../ui/ui.module';
 
 import {AuthComponent} from './auth.component';
-import {ChangePasswordFormComponent} from './change-password-form/change-password-form.component';
 import {LoginFormComponent} from './login-form/login-form.component';
 import {LoginGuardService} from './login-form/login-guard.service';
 import {RestorePasswordFormComponent} from './restore-password-form/restore-password-form.component';
@@ -26,7 +25,6 @@ const routes: Routes = [
                 component: LoginFormComponent,
             },
             {path: 'restore-password', component: RestorePasswordFormComponent},
-            {path: 'change-password', component: ChangePasswordFormComponent},
         ],
     },
 ];
@@ -45,14 +43,12 @@ const routes: Routes = [
         AuthComponent,
         LoginFormComponent,
         RestorePasswordFormComponent,
-        ChangePasswordFormComponent,
         AuthFooterComponent,
     ],
     exports: [
         AuthComponent,
         LoginFormComponent,
         RestorePasswordFormComponent,
-        ChangePasswordFormComponent,
         AuthFooterComponent,
     ],
 })

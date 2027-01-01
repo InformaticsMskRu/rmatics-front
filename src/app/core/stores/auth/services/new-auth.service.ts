@@ -1,6 +1,5 @@
 import {HttpClient} from '@angular/common/http';
 import {Injectable} from '@angular/core';
-import {Params} from '@angular/router';
 import {Store} from '@ngrx/store';
 import {of, Observable} from 'rxjs';
 import {map} from 'rxjs/operators';
@@ -26,7 +25,6 @@ export class NewAuthService {
     private readonly signInUrl = environment.apiUrl + '/auth/signin/';
     private readonly refreshUrl = environment.apiUrl + '/auth/refresh/';
     private readonly restorePasswordUrl = environment.apiUrl + '/auth/reset/';
-    private readonly changePasswordUrl = environment.apiUrl + '/auth/change-password';
     private readonly accessTokenKey = 'token';
     private readonly refreshTokenKey = 'refresh_token';
     readonly firstnameKey = 'firstname';
@@ -154,11 +152,5 @@ export class NewAuthService {
 
     restorePassword(data: IRestorePasswordPayload): Observable<any> {
         return this.http.post(this.restorePasswordUrl, data);
-    }
-
-    changePassword(data: {password: string}, params: Params): Observable<any> {
-        return this.http.post(this.changePasswordUrl, data, {
-            params: params,
-        });
     }
 }

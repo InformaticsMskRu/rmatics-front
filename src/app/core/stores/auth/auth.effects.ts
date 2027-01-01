@@ -229,42 +229,5 @@ export class AuthEffects {
         ),
     );
 
-    @Effect()
-    changePassword$ = this.actions$.pipe(
-        ofType(AuthActions.Types.ChangePassword),
-        flatMap((action: AuthActions.QueryChangePassword) => [
-            new AuthActions.SetFetching(true),
-            new AuthActions.SetIsPasswordChangeFinished(false),
-            new AuthActions.QueryChangePassword(action.payload),
-        ]),
-    );
-
-    @Effect()
-    queryChangePassword$ = this.actions$.pipe(
-        ofType(AuthActions.Types.QueryChangePassword),
-        switchMap((action: AuthActions.QueryChangePassword) =>
-            this.authService
-                .changePassword(
-                    {password: action.payload.password},
-                    action.payload.params,
-                )
-                .pipe(
-                    map(response => {
-                        return of(response);
-                    }),
-                    catchError(response => {
-                        return of(response);
-                    }),
-                    flatMap(response => [
-                        new AuthActions.SetError(
-                            response.error ? response.error.error : response.error,
-                        ),
-                        new AuthActions.SetIsPasswordChangeFinished(true),
-                        new AuthActions.SetFetching(false),
-                    ]),
-                ),
-        ),
-    );
-
     constructor(private actions$: Actions, private authService: AuthService) {}
 }

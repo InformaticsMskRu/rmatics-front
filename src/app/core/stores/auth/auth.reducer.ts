@@ -10,7 +10,6 @@ export const initialState: IAuthState = {
     error: '',
     isFetching: false,
     isPasswordRestoreFinished: false,
-    isPasswordChangeFinished: false,
 };
 
 export function authReducer(
@@ -79,12 +78,6 @@ export function authReducer(
             return {
                 ...state,
                 isPasswordRestoreFinished: action.payload,
-            };
-
-        case StoreActions.Types.SetIsPasswordChangeFinished:
-            return {
-                ...state,
-                isPasswordChangeFinished: action.payload,
             };
 
         case StoreActions.Types.SetWholeState:
