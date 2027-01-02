@@ -40,13 +40,6 @@ export function getIsPasswordRestoreFinished(): MemoizedSelector<IAuthState, boo
     );
 }
 
-export function getIsPasswordChangeFinished(): MemoizedSelector<IAuthState, boolean> {
-    return createSelector(
-        featureSelector,
-        state => state.isPasswordChangeFinished || null,
-    );
-}
-
 export function getRefreshToken(): MemoizedSelector<IAuthState, string> {
     return createSelector(
         featureSelector,

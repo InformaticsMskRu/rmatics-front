@@ -29,13 +29,7 @@ export class AppComponent implements OnInit {
                         (navEnd as NavigationEnd).urlAfterRedirects
                             .split('/')
                             .filter(param => param === 'results').length !== 0;
-                }
 
-                if (
-                    (navEnd as NavigationEnd).urlAfterRedirects.substring(0, 21) !==
-                        '/auth/change-password' &&
-                    this.isInitialLoading
-                ) {
                     this.auth.initUser();
                     this.isInitialLoading = false;
                 }

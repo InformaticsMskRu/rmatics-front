@@ -8,5 +8,4 @@ export interface IAuthState {
     error?: string;
     isFetching: boolean;
     isPasswordRestoreFinished: boolean;
-    isPasswordChangeFinished: boolean;
 }
